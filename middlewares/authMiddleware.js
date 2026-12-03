@@ -49,6 +49,8 @@ export async function protect(req, res, next) {
     }
 
     const decoded = verifyAuthToken(token);
+    console.log(decoded.sub);
+    
     const user = await store.users.findById(decoded.sub);
     if (!user) {
       return fail(res, 'Account no longer exists or session expired.', 401);
