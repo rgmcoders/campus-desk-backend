@@ -518,6 +518,7 @@ export function initSocketServer(httpServer) {
       if (!token) {
         return next(new Error('Authentication required'));
       }
+      console.log('Socket auth token:', token);
       const decoded = verifyAuthToken(token);
       socket.user = {
         _id: String(decoded.sub),
