@@ -7,7 +7,7 @@ const ONE_DAY_SECONDS = 24 * 60 * 60;
 export function signAuthToken(user) {
   return jwt.sign(
     {
-      sub: String(user._id),
+      sub:  user._id,
       role: user.role,
       email: user.email,
     },
