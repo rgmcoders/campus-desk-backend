@@ -1,4 +1,4 @@
-export function sanitizeString(val, maxLen = 500) {
+export function sanitizeString(val, maxLen = 1000) {
   if (typeof val !== 'string') return '';
   return val.trim().slice(0, maxLen);
 }
